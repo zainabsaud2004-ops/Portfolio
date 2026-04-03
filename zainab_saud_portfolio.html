@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zainab Saud | SEO & Amazon Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05070f;
+  --bg2: #0a0f1e;
+  --bg3: #0f1628;
+  --bg4: #141d35;
+  --gold: #c4a852;
+  --gold2: #e8cc7a;
+  --blue: #3a7bd5;
+  --blue2: #5b9cf6;
+  --electric: #7eb8f7;
+  --text: #e2ddd4;
+  --muted: #6b7a99;
+  --border: rgba(196,168,82,0.15);
+  --border2: rgba(58,123,213,0.2);
+  --glow-gold: 0 0 40px rgba(196,168,82,0.2);
+  --glow-blue: 0 0 40px rgba(58,123,213,0.25);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { color: inherit; text-decoration: none; }
+
+/* CUSTOM CURSOR */
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(196,168,82,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s;
+}
+body:hover #cursor { opacity: 1; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(5,7,15,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s;
+}
+nav.scrolled { padding: 14px 60px; }
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.nav-logo span { color: var(--electric); }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 10px 24px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: none;
+}
+.nav-cta:hover { background: var(--gold); color: var(--bg); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+.hamburger span { width: 24px; height: 1px; background: var(--gold); display: block; transition: all 0.3s; }
+
+/* CANVAS HERO */
+#hero-canvas {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 60px;
+}
+.hero-bg-gradient {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 50%, rgba(58,123,213,0.08) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 20% 80%, rgba(196,168,82,0.06) 0%, transparent 60%);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+.hero-eyebrow::before {
+  content: '—— ';
+  color: var(--blue2);
+}
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 8vw, 110px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s forwards;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-title-wrap {
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.7s forwards;
+}
+.hero-typewriter {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(13px, 1.5vw, 16px);
+  color: var(--electric);
+  letter-spacing: 1px;
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: var(--gold);
+  margin-left: 2px;
+  animation: blink 1s infinite;
+  vertical-align: text-bottom;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.hero-bio {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 520px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.9s forwards;
+}
+.hero-bio strong { color: var(--text); font-weight: 500; }
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 1.1s forwards;
+}
+.btn-primary {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  background: var(--gold);
+  color: var(--bg);
+  font-weight: 700;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.15);
+  transition: left 0.4s;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: var(--glow-gold); }
+.btn-outline {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  border: 1px solid var(--border2);
+  color: var(--blue2);
+  cursor: none;
+  transition: all 0.3s;
+}
+.btn-outline:hover {
+  border-color: var(--blue2);
+  background: rgba(58,123,213,0.08);
+  box-shadow: var(--glow-blue);
+}
+.hero-stats {
+  position: absolute;
+  right: 60px; bottom: 60px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  opacity: 0;
+  animation: fadeLeft 0.9s 1.3s forwards;
+}
+.hero-stat {
+  text-align: right;
+  border-right: 1px solid var(--border);
+  padding-right: 20px;
+}
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-scroll {
+  position: absolute;
+  bottom: 30px; left: 60px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 1s 1.5s forwards;
+}
+.scroll-line {
+  width: 40px; height: 1px;
+  background: var(--muted);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scrollLine 2s 2s infinite;
+}
+@keyframes scrollLine { 0%{left:-100%} 100%{left:100%} }
+
+/* SECTION BASE */
+section {
+  padding: 120px 60px;
+  position: relative;
+}
+.section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 60px;
+  letter-spacing: -1px;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-title span { color: var(--blue2); }
+
+/* REVEAL ANIMATIONS */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+/* ABOUT */
+#about { background: var(--bg2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-text p {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.about-text p strong { color: var(--text); font-weight: 500; }
+.about-quote {
+  border-left: 2px solid var(--gold);
+  padding-left: 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text);
+  margin: 40px 0;
+}
+.about-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.info-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 20px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.info-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+.info-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.info-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.about-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.about-card-big {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.about-card-big::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at center, rgba(196,168,82,0.05) 0%, transparent 60%);
+}
+.about-initials {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 96px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  opacity: 0.3;
+  letter-spacing: -5px;
+}
+.about-name-card {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin-top: -20px;
+  color: var(--text);
+}
+.about-role-card {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--blue2);
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.about-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+.mini-stat {
+  background: var(--bg3);
+  padding: 24px;
+  text-align: center;
+  transition: background 0.3s;
+}
+.mini-stat:hover { background: var(--bg4); }
+.mini-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.mini-stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* EDUCATION */
+#education { background: var(--bg); }
+.timeline {
+  position: relative;
+  max-width: 900px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), var(--blue), transparent);
+}
+.timeline-item {
+  display: flex;
+  gap: 48px;
+  margin-bottom: 60px;
+  position: relative;
+}
+.timeline-marker {
+  width: 40px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+}
+.timeline-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--bg);
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.timeline-item:hover .timeline-dot {
+  background: var(--gold);
+  box-shadow: 0 0 20px rgba(196,168,82,0.5);
+}
+.timeline-content {
+  flex: 1;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 36px;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.timeline-content:hover {
+  border-color: rgba(196,168,82,0.4);
+  transform: translateX(8px);
+  box-shadow: var(--glow-gold);
+}
+.timeline-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.timeline-deg {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.timeline-inst {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--blue2);
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.timeline-detail {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.timeline-tag {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border: 1px solid var(--border2);
+  color: var(--blue2);
+  margin: 12px 6px 0 0;
+}
+
+/* EXPERIENCE */
+#experience { background: var(--bg2); }
+.exp-grid {
+  display: grid;
+  gap: 24px;
+}
+.exp-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 48px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.4s;
+}
+.exp-card:hover::before { height: 100%; }
+.exp-card:hover {
+  border-color: rgba(196,168,82,0.3);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-4px);
+}
+.exp-meta { }
+.exp-period {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.exp-company {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue2);
+  margin-bottom: 6px;
+}
+.exp-type {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.exp-body { }
+.exp-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.exp-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exp-points li {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  padding-left: 20px;
+  position: relative;
+}
+.exp-points li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 11px;
+}
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  background: rgba(58,123,213,0.08);
+  border: 1px solid var(--border2);
+  color: var(--blue2);
+  text-transform: uppercase;
+}
+
+/* SKILLS */
+#skills { background: var(--bg); }
+.skills-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+.skill-tab {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  cursor: none;
+  transition: all 0.3s;
+}
+.skill-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.skill-tab:hover { color: var(--text); }
+.skills-panel { display: none; }
+.skills-panel.active { display: block; }
+
+/* SKILL BARS */
+.skill-bars { display: flex; flex-direction: column; gap: 24px; max-width: 700px; }
+.skill-bar-item { }
+.skill-bar-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.skill-bar-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.skill-bar-pct {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+}
+.skill-bar-track {
+  height: 2px;
+  background: var(--bg4);
+  position: relative;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* WRITING SAMPLES */
+.writing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+.writing-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 36px;
+  cursor: none;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+  group: true;
+}
+.writing-card::after {
+  content: 'VIEW SAMPLE →';
+  position: absolute;
+  bottom: 20px; right: 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.writing-card:hover::after { opacity: 1; }
+.writing-card:hover {
+  border-color: rgba(196,168,82,0.35);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-6px);
+}
+.wc-type {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue2);
+  margin-bottom: 16px;
+}
+.wc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+.wc-preview {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.wc-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wc-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* CERTIFICATIONS */
+#certifications { background: var(--bg2); }
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+.cert-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: none;
+}
+.cert-card::before {
+  content: '';
+  position: absolute;
+  top: -40%; right: -40%;
+  width: 80%; height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,168,82,0.06) 0%, transparent 70%);
+  transition: transform 0.5s;
+}
+.cert-card:hover::before { transform: scale(1.5); }
+.cert-card:hover {
+  border-color: rgba(196,168,82,0.4);
+  box-shadow: var(--glow-gold);
+  transform: translateY(-4px);
+}
+.cert-icon {
+  width: 52px; height: 52px;
+  background: rgba(196,168,82,0.1);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+.cert-issuer {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.cert-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.cert-date {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.cert-view {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue2);
+  cursor: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.cert-view:hover { border-color: var(--blue2); }
+
+/* ACHIEVEMENTS */
+#achievements { background: var(--bg); }
+.achievements-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+.achievement-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  position: sticky;
+  top: 120px;
+}
+.ach-num-item {
+  border-left: 2px solid var(--border);
+  padding-left: 24px;
+  transition: border-color 0.3s;
+}
+.ach-num-item:hover { border-color: var(--gold); }
+.ach-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.ach-num-sup {
+  font-size: 24px;
+  vertical-align: super;
+}
+.ach-num-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.achievements-list { display: flex; flex-direction: column; gap: 24px; }
+.ach-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 36px;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  transition: all 0.4s;
+}
+.ach-item:hover {
+  border-color: rgba(196,168,82,0.35);
+  transform: translateX(8px);
+  box-shadow: var(--glow-gold);
+}
+.ach-num-badge {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: rgba(196,168,82,0.2);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 48px;
+}
+.ach-content { }
+.ach-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.ach-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.ach-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 12px;
+  transition: gap 0.3s;
+  cursor: none;
+}
+.ach-link:hover { gap: 14px; }
+
+/* CO-CURRICULAR */
+#cocurricular { background: var(--bg2); }
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.cc-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 36px;
+  transition: all 0.4s;
+  position: relative;
+}
+.cc-card:hover {
+  border-color: rgba(91,156,246,0.4);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-6px);
+}
+.cc-icon {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+.cc-org {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue2);
+  margin-bottom: 10px;
+}
+.cc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.cc-desc {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* SOCIAL / CONNECT */
+#connect { background: var(--bg); }
+.connect-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.connect-text { }
+.connect-text p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 36px;
+}
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+  cursor: none;
+}
+.social-link:hover {
+  border-color: rgba(196,168,82,0.35);
+  transform: translateX(8px);
+  box-shadow: var(--glow-gold);
+}
+.social-icon { font-size: 20px; width: 28px; text-align: center; }
+.social-info { flex: 1; }
+.social-platform {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.social-handle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 2px;
+}
+.social-arrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.social-link:hover .social-arrow { opacity: 1; }
+.contact-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 48px;
+}
+.contact-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+.contact-box p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+.contact-email {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--gold);
+  margin-bottom: 32px;
+  word-break: break-all;
+  transition: opacity 0.3s;
+}
+.contact-email:hover { opacity: 0.7; }
+
+/* FOOTER */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.footer-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* MODALS */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,7,15,0.95);
+  backdrop-filter: blur(12px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  max-width: 800px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(30px);
+  transition: transform 0.4s;
+}
+.modal-overlay.open .modal-box { transform: translateY(0); }
+.modal-header {
+  padding: 36px 40px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: sticky;
+  top: 0;
+  background: var(--bg3);
+  z-index: 1;
+}
+.modal-title-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+.modal-close {
+  width: 40px; height: 40px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 18px;
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.modal-body {
+  padding: 36px 40px;
+}
+.modal-section {
+  margin-bottom: 32px;
+}
+.modal-section-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.modal-text strong { color: var(--text); font-weight: 500; }
+.modal-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-bullets li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding-left: 20px;
+  position: relative;
+}
+.modal-bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 10px;
+}
+.modal-cert-img {
+  width: 100%;
+  border: 1px solid var(--border);
+  display: block;
+}
+.modal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue2);
+  margin-top: 16px;
+  padding: 10px 20px;
+  border: 1px solid var(--border2);
+  transition: all 0.3s;
+}
+.modal-link:hover { background: rgba(58,123,213,0.08); border-color: var(--blue2); }
+
+/* FICTION STORY */
+.fiction-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  line-height: 2;
+  color: var(--muted);
+  font-style: italic;
+}
+.fiction-text p { margin-bottom: 20px; }
+.fiction-text .dialogue { color: var(--text); font-style: normal; }
+
+/* NOISE OVERLAY */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.4;
+}
+
+/* INTRO SPLASH */
+#splash {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9995;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.8s, visibility 0.8s;
+}
+#splash.hidden { opacity: 0; visibility: hidden; }
+.splash-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 300;
+  letter-spacing: 6px;
+  color: var(--text);
+  animation: splashReveal 1s 0.3s both;
+}
+.splash-name em { color: var(--gold); font-style: italic; }
+.splash-bar {
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  animation: splashBar 1.8s 0.5s forwards;
+}
+@keyframes splashBar { to { width: 300px; } }
+@keyframes splashReveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.splash-tagline {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: splashReveal 1s 0.7s both;
+}
+
+/* KEYFRAMES */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* MOBILE NAV */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--text);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* MEDIA QUERIES */
+@media (max-width: 1024px) {
+  nav { padding: 18px 32px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 80px 32px; }
+  .hero { padding: 0 32px; }
+  .hero-stats { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .exp-card { grid-template-columns: 1fr; gap: 20px; }
+  .achievements-layout { grid-template-columns: 1fr; }
+  .achievement-numbers { position: static; flex-direction: row; flex-wrap: wrap; gap: 24px; }
+  .connect-layout { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .hero-name { letter-spacing: -1px; }
+  .exp-card { padding: 28px; }
+  .timeline-item { gap: 24px; }
+  .modal-body { padding: 24px; }
+  .modal-header { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-name"><em>Zainab</em> Saud</div>
+  <div class="splash-bar"></div>
+  <div class="splash-tagline">Creative · Strategic · Cinematic</div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#writing" onclick="closeMobile()">Writing</a>
+  <a href="#certifications" onclick="closeMobile()">Certs</a>
+  <a href="#achievements" onclick="closeMobile()">Achievements</a>
+  <a href="#connect" onclick="closeMobile()">Connect</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Z<span>.</span>Saud</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+  <a href="mailto:zainabsaud2004@gmail.com" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Creative SEO &amp; Amazon Content Writer</div>
+    <h1 class="hero-name">Zainab<br><em>Saud</em></h1>
+    <div class="hero-title-wrap">
+      <span class="hero-typewriter" id="typewriter"></span><span class="cursor-blink"></span>
+    </div>
+    <p class="hero-bio">
+      22 years old. Islamabad, Pakistan. I have always been a writer —
+      <strong>turning intrusive thoughts into reality</strong>, one word at a time.
+      From Amazon listings that sell to fiction that feels, I live at the intersection of
+      <strong>strategy and storytelling</strong>.
+    </p>
+    <div class="hero-actions">
+      <a href="#writing" class="btn-primary">View My Work</a>
+      <a href="#connect" class="btn-outline">Let's Collaborate</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">300<span style="font-size:24px;color:var(--gold)">+</span></div>
+      <div class="hero-stat-label">Amazon Listings</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">180<span style="font-size:24px;color:var(--gold)">+</span></div>
+      <div class="hero-stat-label">Social Captions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">3<span style="font-size:24px;color:var(--gold)">+</span></div>
+      <div class="hero-stat-label">Years Writing</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title reveal">The Girl Behind<br>the <em>Words</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal-left">
+      <p>I am a <strong>Creative SEO &amp; Amazon Content Writer</strong> with 3+ years of experience delivering high-converting content for e-commerce and digital brands. I specialize in Amazon listings, A+/EBC content, conversion-focused copy, and informational blog content that drives visibility, engagement, and sales.</p>
+      <div class="about-quote">"Turning intrusive thoughts into reality — one sentence at a time."</div>
+      <p>My journey started with a love for words that never left me. What began as journaling evolved into product listings, YouTube scripts, social media strategy, and fiction. I've grown from a <strong>junior content writer</strong> to a <strong>team coordinator</strong> managing 5–6 brands simultaneously — all before turning 22.</p>
+      <p>Beyond the professional, I'm a <strong>published poet</strong>, a badminton enthusiast, a public speaker, and an amateur actress. My background in <strong>Psychology and Sociology</strong> means I write for humans first, algorithms second.</p>
+      <div class="about-info-grid" style="margin-top:32px">
+        <div class="info-item"><div class="info-label">Location</div><div class="info-value">Islamabad, Pakistan</div></div>
+        <div class="info-item"><div class="info-label">Age</div><div class="info-value">22 Years Old</div></div>
+        <div class="info-item"><div class="info-label">Email</div><div class="info-value" style="font-size:12px">zainabsaud2004@gmail.com</div></div>
+        <div class="info-item"><div class="info-label">Languages</div><div class="info-value">Urdu · English</div></div>
+        <div class="info-item"><div class="info-label">Experience</div><div class="info-value">3+ Years</div></div>
+        <div class="info-item"><div class="info-label">Niches</div><div class="info-value">E-com · Fiction · Marketing</div></div>
+      </div>
+    </div>
+    <div class="about-visual reveal-right">
+      <div class="about-card-big">
+        <div class="about-initials">ZS</div>
+        <div class="about-name-card">Zainab Saud</div>
+        <div class="about-role-card">SEO · Amazon · Content · Copy</div>
+      </div>
+      <div class="about-mini-stats">
+        <div class="mini-stat">
+          <div class="mini-stat-num" data-count="300">0</div>
+          <div class="mini-stat-label">Listings</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num" data-count="40">0</div>
+          <div class="mini-stat-label">% Engagement ↑</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num" data-count="6">0</div>
+          <div class="mini-stat-label">Brands Managed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">02 — Education</div>
+  <h2 class="section-title reveal">Academic <em>Journey</em></h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-marker"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-date">2025 — Present</div>
+        <div class="timeline-deg">Bachelor of Science in Sociology</div>
+        <div class="timeline-inst">Allama Iqbal Open University (AIOU)</div>
+        <div class="timeline-detail">Currently pursuing an interdisciplinary degree with a focus on Sociology, Criminology, and Psychology. The study of human behavior directly informs my ability to write empathetically and persuasively for diverse audiences.</div>
+        <span class="timeline-tag">Sociology</span>
+        <span class="timeline-tag">Criminology</span>
+        <span class="timeline-tag">Psychology</span>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-marker"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-date">2021 — 2023</div>
+        <div class="timeline-deg">ADP Arts — Psychology</div>
+        <div class="timeline-inst">Quaid-e-Azam University, Islamabad</div>
+        <div class="timeline-detail">Completed my Associate Degree Program with a strong CGPA of 3.6. Majored in Psychology, Arts, and Home Economics. Consistently performed at the top of my class, developing deep analytical thinking and research skills that now power my content strategy work.</div>
+        <span class="timeline-tag">CGPA 3.6</span>
+        <span class="timeline-tag">Psychology</span>
+        <span class="timeline-tag">Arts</span>
+        <span class="timeline-tag">Home Economics</span>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-marker"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-date">Pre-2021</div>
+        <div class="timeline-deg">High School</div>
+        <div class="timeline-inst">ICG, Islamabad</div>
+        <div class="timeline-detail">Completed high school education. Participated in drama competitions, monologue performances, and literary activities that seeded a deep passion for storytelling, language, and public expression.</div>
+        <span class="timeline-tag">Islamabad</span>
+        <span class="timeline-tag">Drama</span>
+        <span class="timeline-tag">Literature</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 — Experience</div>
+  <h2 class="section-title reveal">Professional <em>Journey</em></h2>
+  <div class="exp-grid">
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-period">June 2025 — Present</div>
+        <div class="exp-company">Whatsales</div>
+        <div class="exp-type">Full-time · Islamabad</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-title">Content Writer &amp; Amazon Creative Specialist</div>
+        <ul class="exp-points">
+          <li>Created <strong>300+ Amazon product listings</strong>, including titles, bullet points, descriptions, FAQs, listing image copy, and A+/EBC content for brands including DLM Direct, Sol Beauty's sub-brands, and Rapport London</li>
+          <li>Drove <strong>80–100% sales growth</strong> across 75% of products through keyword-optimized, conversion-focused content using Helium 10</li>
+          <li>Promoted into an in-house promotions/project coordination role; led team, reviewed content quality, and coordinated with designers and editors</li>
+          <li>Managed <strong>5–6 brands simultaneously</strong>, ensuring brand voice consistency across all listings and channels</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Amazon A+/EBC</span>
+          <span class="tag">Helium 10</span>
+          <span class="tag">CRO</span>
+          <span class="tag">Keyword Research</span>
+          <span class="tag">Project Coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2024 — Present</div>
+        <div class="exp-company">Viral Webbs (Austin Macauley Publishers)</div>
+        <div class="exp-type">Full-time · Islamabad</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-title">Senior Digital Marketing Executive &amp; Content Writer</div>
+        <ul class="exp-points">
+          <li>Delivered SEO-optimized long-form blogs, significantly <strong>increasing organic traffic</strong> for publishing-industry clients</li>
+          <li>Executed performance-based social media strategies using <strong>A/B testing</strong> to improve reach and engagement</li>
+          <li>Managed press releases, news content, and event-based writing while maintaining brand consistency and strict deadlines</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">SEO Blogging</span>
+          <span class="tag">A/B Testing</span>
+          <span class="tag">Press Releases</span>
+          <span class="tag">Social Media Strategy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Mar 2024 — Nov 2024</div>
+        <div class="exp-company">Viral Webbs</div>
+        <div class="exp-type">Full-time · Islamabad</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-title">Junior Digital Marketing Executive &amp; Content Writer</div>
+        <ul class="exp-points">
+          <li>Wrote <strong>180+ CTA-driven social media captions</strong>, increasing engagement by 40% across multiple platforms</li>
+          <li>Produced <strong>500+ YouTube thumbnail texts</strong> and handled YouTube optimization to improve click-through rates</li>
+          <li>Collaborated with design teams to align visuals, messaging, and platform-specific content strategies</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Social Captions</span>
+          <span class="tag">YouTube Optimization</span>
+          <span class="tag">CTA Writing</span>
+          <span class="tag">Design Collaboration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2025 — Mar 2025</div>
+        <div class="exp-company">XposureVerse</div>
+        <div class="exp-type">Contract · Islamabad</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-title">Marketing &amp; Content Manager</div>
+        <ul class="exp-points">
+          <li>Built and managed a full <strong>content calendar</strong> for the brand, ensuring consistent brand voice and messaging across all platforms</li>
+          <li>Increased social media traffic through strategic content planning and performance reporting</li>
+          <li>Coordinated <strong>influencer outreach</strong> and client communication for campaign execution</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="tag">Content Calendar</span>
+          <span class="tag">Influencer Outreach</span>
+          <span class="tag">Brand Strategy</span>
+          <span class="tag">Campaign Management</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VOLUNTEER -->
+  <div style="margin-top:80px">
+    <div class="section-label" style="margin-bottom:40px">Volunteer &amp; Internship</div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Aug — Oct 2024</div>
+          <div class="exp-company">Volunteer Force Pakistan</div>
+          <div class="exp-type">Internship · Islamabad</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Media &amp; Exhibition Team</div>
+          <ul class="exp-points">
+            <li>Assisted in <strong>sponsor outreach</strong> for large-scale events and managed exhibition operations end-to-end</li>
+            <li>Handled media coverage, documentation, and on-ground coordination during live events</li>
+          </ul>
+          <div class="exp-tags"><span class="tag">Media</span><span class="tag">Event Management</span><span class="tag">Sponsor Outreach</span></div>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Aug — Sep 2024</div>
+          <div class="exp-company">Youth Sociation of Pakistan</div>
+          <div class="exp-type">Volunteer · Islamabad</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-title">Event Management Volunteer</div>
+          <ul class="exp-points">
+            <li>Volunteered in <strong>event management</strong> for a national youth empowerment conference</li>
+            <li>Supported media team operations and worked alongside a diverse team of young professionals</li>
+          </ul>
+          <div class="exp-tags"><span class="tag">Youth Empowerment</span><span class="tag">Event Operations</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">04 — Skills</div>
+  <h2 class="section-title reveal">What I <em>Do</em></h2>
+  <div class="skills-tabs reveal">
+    <div class="skill-tab active" onclick="switchTab(this,'writing-skills')">Writing</div>
+    <div class="skill-tab" onclick="switchTab(this,'marketing-skills')">Digital Marketing</div>
+    <div class="skill-tab" onclick="switchTab(this,'tools-skills')">Tools</div>
+    <div class="skill-tab" onclick="switchTab(this,'soft-skills')">Soft Skills</div>
+  </div>
+
+  <div class="skills-panel active" id="writing-skills">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">Amazon PDP Listings (Titles, Bullets, FAQs)</span><span class="skill-bar-pct">95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="95"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">A+ / EBC Content &amp; Listing Image Copy</span><span class="skill-bar-pct">90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">SEO Blog Writing &amp; Keyword Research</span><span class="skill-bar-pct">85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">Social Media Captions &amp; CTA Copy</span><span class="skill-bar-pct">90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">Creative Fiction &amp; Storytelling</span><span class="skill-bar-pct">88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="88"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">Poetry Writing</span><span class="skill-bar-pct">92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="92"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-header"><span class="skill-bar-name">YouTube Thumbnail &amp; Video Copy</span><span class="skill-bar-pct">85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--bg3);border:1px solid var(--border);padding:36px;margin-bottom:24px">
+          <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Writing Niches</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <span class="tag">Fashion</span>
+            <span class="tag">Beauty &amp; Skincare</span>
+            <span class="tag">Pets</span>
+            <span class="tag">Furniture</span>
+            <span class="tag">Stationery</span>
+            <span class="tag">Books &amp; Publishing</span>
+            <span class="tag">Travel</span>
+            <span class="tag">Fiction</span>
+            <span class="tag">Poetry</span>
+          </div>
+        </div>
+        <div style="background:var(--bg3);border:1px solid var(--border);padding:36px">
+          <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Platforms I Write For</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <span class="tag">Amazon</span>
+            <span class="tag">eBay</span>
+            <span class="tag">Shopify</span>
+            <span class="tag">TikTok Shop</span>
+            <span class="tag">Walmart</span>
+            <span class="tag">OnBuy</span>
+            <span class="tag">Temu</span>
+            <span class="tag">Medium</span>
+            <span class="tag">LinkedIn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="marketing-skills">
+    <div class="skill-bars">
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">SEO (On-page &amp; Keyword Strategy)</span><span class="skill-bar-pct">85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="85"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Social Media Marketing &amp; Strategy</span><span class="skill-bar-pct">88%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="88"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Content Planning &amp; Brand Voice Alignment</span><span class="skill-bar-pct">90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="90"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Conversion Rate Optimization (CRO)</span><span class="skill-bar-pct">82%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="82"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">A/B Testing &amp; Performance Analysis</span><span class="skill-bar-pct">75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Influencer Outreach &amp; Campaign Coordination</span><span class="skill-bar-pct">78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="78"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Google Analytics &amp; Meta Business Suite</span><span class="skill-bar-pct">72%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-w="72"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="tools-skills">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+      <div class="info-item"><div class="info-label">Expert</div><div class="info-value">Helium 10</div></div>
+      <div class="info-item"><div class="info-label">Expert</div><div class="info-value">Canva</div></div>
+      <div class="info-item"><div class="info-label">Expert</div><div class="info-value">Grammarly</div></div>
+      <div class="info-item"><div class="info-label">Expert</div><div class="info-value">Google Workspace</div></div>
+      <div class="info-item"><div class="info-label">Expert</div><div class="info-value">Microsoft Office</div></div>
+      <div class="info-item"><div class="info-label">Intermediate</div><div class="info-value">Ahrefs</div></div>
+      <div class="info-item"><div class="info-label">Intermediate</div><div class="info-value">SEMrush</div></div>
+      <div class="info-item"><div class="info-label">Intermediate</div><div class="info-value">Meta Business Suite</div></div>
+      <div class="info-item"><div class="info-label">Intermediate</div><div class="info-value">Google Analytics</div></div>
+      <div class="info-item"><div class="info-label">Intermediate</div><div class="info-value">Trello</div></div>
+      <div class="info-item"><div class="info-label">Advanced</div><div class="info-value">ChatGPT</div></div>
+      <div class="info-item"><div class="info-label">Advanced</div><div class="info-value">Claude AI</div></div>
+    </div>
+  </div>
+
+  <div class="skills-panel" id="soft-skills">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px">
+      <div class="cc-card"><div class="cc-icon">✍️</div><div class="cc-title">Creative Thinking</div><div class="cc-desc">Consistently brings fresh angles and unexpected perspectives to every brief — from product copy to storytelling.</div></div>
+      <div class="cc-card"><div class="cc-icon">🔍</div><div class="cc-title">Deep Research</div><div class="cc-desc">Investigates topics thoroughly before writing — from keyword intent to audience psychology — ensuring content lands with precision.</div></div>
+      <div class="cc-card"><div class="cc-icon">⏱️</div><div class="cc-title">Time Management</div><div class="cc-desc">Managed 5–6 brands simultaneously while meeting tight deadlines and maintaining quality across all deliverables.</div></div>
+      <div class="cc-card"><div class="cc-icon">🗣️</div><div class="cc-title">Communication</div><div class="cc-desc">Clear, confident communicator — whether writing a listing, coordinating a team, or presenting ideas to a client.</div></div>
+      <div class="cc-card"><div class="cc-icon">🧠</div><div class="cc-title">Empathy &amp; Psychology</div><div class="cc-desc">Academic background in Psychology informs deeply human writing that connects with audiences on an emotional level.</div></div>
+      <div class="cc-card"><div class="cc-icon">📈</div><div class="cc-title">Adaptability</div><div class="cc-desc">Rapidly adapts to new platforms, niches, and brand voices — from beauty brands to publishing houses to furniture sellers.</div></div>
+      <div class="cc-card"><div class="cc-icon">🤝</div><div class="cc-title">Team Coordination</div><div class="cc-desc">Led cross-functional teams of designers and editors, bridging creative and technical departments smoothly.</div></div>
+      <div class="cc-card"><div class="cc-icon">🎤</div><div class="cc-title">Public Speaking</div><div class="cc-desc">Trained through International Toastmasters Club with experience in monologue, drama, and live event media coverage.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING SAMPLES -->
+<section id="writing" style="background:var(--bg2)">
+  <div class="section-label">05 — Writing Portfolio</div>
+  <h2 class="section-title reveal">Words That <em>Work</em></h2>
+  <div class="writing-grid">
+
+    <div class="writing-card reveal" onclick="openModal('modal-nivea')">
+      <div class="wc-type">E-commerce · Amazon / Multi-Platform</div>
+      <div class="wc-title">NIVEA Original Care Lip Balm — Full Variation Listing</div>
+      <div class="wc-preview">A complete product listing for NIVEA's best-selling lip balm. Includes keyword-researched titles for Amazon, eBay, TikTok, Shopify, Walmart, Temu and OnBuy — plus optimized bullet points and a conversion-focused paragraph description.</div>
+      <div class="wc-meta"><span class="wc-tag">Amazon</span><span class="wc-tag">eBay</span><span class="wc-tag">TikTok</span><span class="wc-tag">Shopify</span><span class="wc-tag">Walmart</span><span class="wc-tag">SEO</span></div>
+    </div>
+
+    <div class="writing-card reveal" onclick="openModal('modal-vida')">
+      <div class="wc-type">E-commerce · Amazon UK</div>
+      <div class="wc-title">Vida Designs Cube Storage Unit — Full PDP</div>
+      <div class="wc-preview">End-to-end product listing for a 9-cube MDF storage unit. Includes Amazon title (190 chars), 5 keyword-rich bullet points, full paragraph description, and a 5-question FAQ section — all SEO-optimized with Helium 10 research.</div>
+      <div class="wc-meta"><span class="wc-tag">Amazon UK</span><span class="wc-tag">PDP</span><span class="wc-tag">Furniture</span><span class="wc-tag">FAQ</span><span class="wc-tag">Helium 10</span></div>
+    </div>
+
+    <div class="writing-card reveal" onclick="openModal('modal-fiction')">
+      <div class="wc-type">Creative Fiction · Short Story</div>
+      <div class="wc-title">Monster: A Tale of Revenge</div>
+      <div class="wc-preview">A dark, visceral short story about cycles of pain, abuse, and the cost of vengeance. Written in second-person tension — a raw showcase of Zainab's literary voice and emotional storytelling range.</div>
+      <div class="wc-meta"><span class="wc-tag">Dark Fiction</span><span class="wc-tag">Psychological</span><span class="wc-tag">Short Story</span></div>
+    </div>
+
+    <div class="writing-card reveal" onclick="window.open('https://medium.com/@zainab_the_escaper','_blank')">
+      <div class="wc-type">Blog Writing · Medium</div>
+      <div class="wc-title">Medium Publication — @zainab_the_escaper</div>
+      <div class="wc-preview">Explore Zainab's personal blog on Medium — covering introspective essays, lifestyle pieces, and literary reflections written in her signature authentic, honest voice.</div>
+      <div class="wc-meta"><span class="wc-tag">Blog</span><span class="wc-tag">Medium</span><span class="wc-tag">Lifestyle</span><span class="wc-tag">Essays</span></div>
+    </div>
+
+    <div class="writing-card reveal" onclick="window.open('https://www.amazon.com/Harmony-Silenced-Echoes-TWS-Publications/dp/B0DP1GC63G','_blank')">
+      <div class="wc-type">Poetry · Published Work</div>
+      <div class="wc-title">Harmony of Silenced Echoes — Published Poetry</div>
+      <div class="wc-preview">Zainab's poetry was selected as a Top 25 finalist in the TWS Publishers' 91st International Anthology Contest — now published on Amazon and available worldwide. A landmark creative achievement.</div>
+      <div class="wc-meta"><span class="wc-tag">Poetry</span><span class="wc-tag">Published</span><span class="wc-tag">Amazon</span><span class="wc-tag">Top 25</span></div>
+    </div>
+
+    <div class="writing-card reveal" onclick="openModal('modal-captions')">
+      <div class="wc-type">Social Media · Captions &amp; Copy</div>
+      <div class="wc-title">Social Media Captions — Sample Collection</div>
+      <div class="wc-preview">A curated sample of CTA-driven, platform-optimized captions written for Instagram, LinkedIn, and publishing brands. Crafted to hook, engage, and convert across different audience segments.</div>
+      <div class="wc-meta"><span class="wc-tag">Instagram</span><span class="wc-tag">LinkedIn</span><span class="wc-tag">CTA</span><span class="wc-tag">Engagement</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">06 — Certifications</div>
+  <h2 class="section-title reveal">Credentials &amp; <em>Training</em></h2>
+  <div class="certs-grid">
+
+    <div class="cert-card reveal" onclick="openModal('modal-seo-cert')">
+      <div class="cert-icon">🏅</div>
+      <div class="cert-issuer">HubSpot Academy</div>
+      <div class="cert-name">SEO Certified</div>
+      <div class="cert-date">Valid: Mar 31, 2026 — Apr 30, 2027</div>
+      <div class="cert-view">View Certificate →</div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-icon">🎤</div>
+      <div class="cert-issuer">ITC Islamabad</div>
+      <div class="cert-name">Public Speaking Certification</div>
+      <div class="cert-date">International Toastmasters Club</div>
+      <div class="cert-date" style="margin-top:8px;font-size:12px">Trained in structured speaking, argumentation, and audience engagement</div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-icon">🌐</div>
+      <div class="cert-issuer">Language Institute</div>
+      <div class="cert-name">English Language Course</div>
+      <div class="cert-date">3-Month Intensive Workshop</div>
+      <div class="cert-date" style="margin-top:8px;font-size:12px">Advanced English proficiency training covering writing, communication, and grammar</div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-icon">🦘</div>
+      <div class="cert-issuer">International Assessment</div>
+      <div class="cert-name">International Kangaroo Test</div>
+      <div class="cert-date">English Language Proficiency</div>
+      <div class="cert-date" style="margin-top:8px;font-size:12px">Internationally recognized English aptitude assessment</div>
+    </div>
+
+    <div class="cert-card reveal">
+      <div class="cert-icon">🎭</div>
+      <div class="cert-issuer">ICG · College Drama</div>
+      <div class="cert-name">Monologue &amp; Acting</div>
+      <div class="cert-date">Urdu &amp; English Drama Competitions</div>
+      <div class="cert-date" style="margin-top:8px;font-size:12px">Participated and certified in college-level Urdu and English dramatic performances</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">07 — Achievements</div>
+  <h2 class="section-title reveal">Milestones &amp; <em>Impact</em></h2>
+  <div class="achievements-layout">
+    <div class="achievement-numbers reveal-left">
+      <div class="ach-num-item">
+        <div class="ach-num">300<span class="ach-num-sup">+</span></div>
+        <div class="ach-num-label">Amazon Listings Created</div>
+      </div>
+      <div class="ach-num-item">
+        <div class="ach-num">80<span class="ach-num-sup">%</span></div>
+        <div class="ach-num-label">Min. Sales Growth Driven</div>
+      </div>
+      <div class="ach-num-item">
+        <div class="ach-num">180<span class="ach-num-sup">+</span></div>
+        <div class="ach-num-label">Social Captions Written</div>
+      </div>
+      <div class="ach-num-item">
+        <div class="ach-num">500<span class="ach-num-sup">+</span></div>
+        <div class="ach-num-label">YouTube Thumbnail Texts</div>
+      </div>
+    </div>
+    <div class="achievements-list">
+      <div class="ach-item reveal">
+        <div class="ach-num-badge">01</div>
+        <div class="ach-content">
+          <div class="ach-title">Top 25 — TWS Publishers 91st Anthology</div>
+          <div class="ach-desc">Selected as a Top 25 finalist out of hundreds of international submissions in the TWS Publishers 91st International Anthology Contest. Zainab's poetry was published in <em>Harmony of Silenced Echoes</em> — an anthology available on Amazon worldwide. A defining moment that validated her literary voice on a global stage.</div>
+          <a href="https://www.amazon.com/Harmony-Silenced-Echoes-TWS-Publications/dp/B0DP1GC63G" target="_blank" class="ach-link">View on Amazon →</a>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-num-badge">02</div>
+        <div class="ach-content">
+          <div class="ach-title">80–100% Sales Growth Across 75% of Products</div>
+          <div class="ach-desc">At Whatsales, Zainab's keyword-optimized, conversion-focused Amazon listings drove 80–100% sales growth across 75% of the products she worked on — a measurable testament to the power of strategic content writing in e-commerce.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-num-badge">03</div>
+        <div class="ach-content">
+          <div class="ach-title">Promoted to Project Coordination Role</div>
+          <div class="ach-desc">Within her first months at Whatsales, Zainab was promoted from content writer to an in-house project coordination role — leading team reviews, managing designer collaboration, and overseeing 5–6 brand accounts simultaneously.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-num-badge">04</div>
+        <div class="ach-content">
+          <div class="ach-title">40% Engagement Increase — Social Media</div>
+          <div class="ach-desc">Wrote 180+ CTA-driven social media captions at Viral Webbs that resulted in a documented 40% increase in engagement across multiple client platforms. Real numbers. Real impact.</div>
+        </div>
+      </div>
+      <div class="ach-item reveal">
+        <div class="ach-num-badge">05</div>
+        <div class="ach-content">
+          <div class="ach-title">CGPA 3.6 — Quaid-e-Azam University</div>
+          <div class="ach-desc">Completed her Associate Degree Program in Psychology with a strong 3.6 CGPA from one of Pakistan's most prestigious universities — consistently acing exams while simultaneously pursuing a writing career.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CO-CURRICULAR -->
+<section id="cocurricular" style="background:var(--bg2)">
+  <div class="section-label">08 — Co-Curricular</div>
+  <h2 class="section-title reveal">Beyond the <em>Desk</em></h2>
+  <div class="cc-grid">
+    <div class="cc-card reveal">
+      <div class="cc-icon">📸</div>
+      <div class="cc-org">YLC · Youth Leadership Conference</div>
+      <div class="cc-title">Media &amp; Exhibition Team</div>
+      <div class="cc-desc">Covered a major national youth conference as part of the Media &amp; Exhibition team — managing live event documentation, exhibition oversight, and media operations over 2 intensive days.</div>
+    </div>
+    <div class="cc-card reveal">
+      <div class="cc-icon">🌍</div>
+      <div class="cc-org">YAP · Youth Association of Pakistan</div>
+      <div class="cc-title">Media Team Member</div>
+      <div class="cc-desc">Served on the Media Team for a national youth empowerment conference, covering on-ground activities, coordinating content capture, and supporting communication across departments.</div>
+    </div>
+    <div class="cc-card reveal">
+      <div class="cc-icon">🎭</div>
+      <div class="cc-org">College · ICG</div>
+      <div class="cc-title">Drama &amp; Monologue Competitions</div>
+      <div class="cc-desc">Participated in and received certifications for Urdu and English drama competitions — honing confidence, voice modulation, and the art of performance storytelling.</div>
+    </div>
+    <div class="cc-card reveal">
+      <div class="cc-icon">🏫</div>
+      <div class="cc-org">University Events</div>
+      <div class="cc-title">University Stall Exhibitions</div>
+      <div class="cc-desc">Participated in university stall exhibitions — representing causes, organizations, and creative projects in high-footfall campus environments with strong interpersonal and marketing skills.</div>
+    </div>
+    <div class="cc-card reveal">
+      <div class="cc-icon">🏸</div>
+      <div class="cc-org">Sports</div>
+      <div class="cc-title">Badminton Enthusiast</div>
+      <div class="cc-desc">An active badminton player — sport that complements the discipline, focus, and competitive drive that Zainab brings to every writing project.</div>
+    </div>
+    <div class="cc-card reveal">
+      <div class="cc-icon">📖</div>
+      <div class="cc-org">Literary</div>
+      <div class="cc-title">Poetry &amp; Creative Writing</div>
+      <div class="cc-desc">Passionate poet and storyteller with a published anthology piece and an ongoing Medium blog. Writing is not just a profession — it's a way of life.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect">
+  <div class="section-label">09 — Connect</div>
+  <h2 class="section-title reveal">Let's <em>Work</em><br>Together</h2>
+  <div class="connect-layout">
+    <div class="connect-text reveal-left">
+      <p>Whether you need <strong>Amazon listings that convert</strong>, <strong>SEO content that ranks</strong>, social media copy that stops the scroll, or a creative writing collaborator — I'm your person.</p>
+      <p>Currently open to new projects, freelance collaborations, and full-time opportunities. Let's build something great.</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/zainabsaud/" target="_blank" class="social-link">
+          <div class="social-icon">💼</div>
+          <div class="social-info"><div class="social-platform">LinkedIn</div><div class="social-handle">linkedin.com/in/zainabsaud</div></div>
+          <div class="social-arrow">→</div>
+        </a>
+        <a href="https://medium.com/@zainab_the_escaper" target="_blank" class="social-link">
+          <div class="social-icon">✍️</div>
+          <div class="social-info"><div class="social-platform">Medium</div><div class="social-handle">@zainab_the_escaper</div></div>
+          <div class="social-arrow">→</div>
+        </a>
+        <a href="https://www.amazon.com/Harmony-Silenced-Echoes-TWS-Publications/dp/B0DP1GC63G" target="_blank" class="social-link">
+          <div class="social-icon">📚</div>
+          <div class="social-info"><div class="social-platform">Amazon · Published Work</div><div class="social-handle">Harmony of Silenced Echoes</div></div>
+          <div class="social-arrow">→</div>
+        </a>
+        <a href="mailto:zainabsaud2004@gmail.com" class="social-link">
+          <div class="social-icon">📧</div>
+          <div class="social-info"><div class="social-platform">Email</div><div class="social-handle">zainabsaud2004@gmail.com</div></div>
+          <div class="social-arrow">→</div>
+        </a>
+        <a href="tel:+923358078191" class="social-link">
+          <div class="social-icon">📞</div>
+          <div class="social-info"><div class="social-platform">Phone / WhatsApp</div><div class="social-handle">+92 335 8078191</div></div>
+          <div class="social-arrow">→</div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-box reveal-right">
+      <h3>Ready to <em style="color:var(--gold)">collaborate?</em></h3>
+      <p>Drop me a message and I'll get back to you within 24 hours.</p>
+      <a href="mailto:zainabsaud2004@gmail.com" class="contact-email">zainabsaud2004@gmail.com</a>
+      <a href="mailto:zainabsaud2004@gmail.com" class="btn-primary" style="display:inline-block">Send a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Z.Saud</div>
+  <div class="footer-text">© 2025 Zainab Saud · Creative SEO &amp; Amazon Content Writer · Islamabad, Pakistan</div>
+  <div class="footer-links">
+    <a href="#home">Top</a>
+    <a href="https://www.linkedin.com/in/zainabsaud/" target="_blank">LinkedIn</a>
+    <a href="https://medium.com/@zainab_the_escaper" target="_blank">Medium</a>
+    <a href="mailto:zainabsaud2004@gmail.com">Email</a>
+  </div>
+</footer>
+
+<!-- ====================== MODALS ====================== -->
+
+<!-- NIVEA MODAL -->
+<div class="modal-overlay" id="modal-nivea" onclick="closeModalOutside(event,this)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div class="modal-title-label">E-commerce Listing · Amazon / Multi-Platform</div><div class="modal-title">NIVEA Original Care Lip Balm</div></div>
+      <button class="modal-close" onclick="closeModal('modal-nivea')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Amazon Title (190 Characters)</div>
+        <div class="modal-text"><strong>NIVEA Original Care Lip Balm Stick – Shea Butter Lips Care, 24h+ Moisturising Smooth Texture Lip Balm, Compact Chapstick for Dry, Cracked &amp; Chapped Lips</strong></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Multi-Platform Titles</div>
+        <div class="modal-text">
+          <strong>eBay (80 chars):</strong> Lip Balm Stick - 24h Shea Butter Moisturiser for Dry Cracked Lips<br><br>
+          <strong>OnBuy (70 chars):</strong> Lip Balm Stick - Shea Butter 24h Hydration for Lips<br><br>
+          <strong>Walmart (100 chars):</strong> NIVEA Original Care Lip Balm Stick – 24h Shea Butter Hydration Lip Care for Women &amp; Men<br><br>
+          <strong>TikTok (100 chars):</strong> NIVEA Lip Balm Original Care Stick – 24h+ Shea Butter Hydration for Dry Lips<br><br>
+          <strong>Shopify (100 chars):</strong> NIVEA Lip Balm Original Care Stick – 24h+ Shea Butter Hydrating Lip Care for Chapped Lips<br><br>
+          <strong>Temu (100 chars):</strong> NIVEA Original Care Lip Balm Stick – 24h+ Hydrating Lip Moisturiser Care for Women
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Amazon Bullet Points</div>
+        <ul class="modal-bullets">
+          <li><strong>NIVEA ORIGINAL CARE PROTECTION</strong> – This lip balm gives 24h+ hydration, repairing and protecting lips from dryness. Enriched with shea butter, natural oils, and vitamins, it locks in moisture while supporting the natural barrier for healthier, smoother lips every day.</li>
+          <li><strong>NATURAL ORIGIN INGREDIENTS</strong> – Made with natural origin ingredients, including ethically sourced shea butter, this moisturising lip balm nourishes without parabens. Its smooth texture glides on effortlessly, leaving lips soft and hydrated.</li>
+          <li><strong>DEEP 24H+ HYDRATION</strong> – Tired of lips drying out too quickly? This lip care stick provides continuous 24h+ hydration, tackling hidden dryness and cracks you may not even notice yet.</li>
+          <li><strong>SUPPORTS LIP BARRIER</strong> – Beyond moisturising, this chapstick lip balm strengthens the natural protective barrier of your lips against cold weather, wind, and indoor heating.</li>
+          <li><strong>EASY TO USE COMPACT BALM PACKS</strong> – With 4.8g of product in a lightweight stick, suitable for men and women. Available in packs of 1, 2, 3, 4, 5, 9, 10, 12, 24 and 36.</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Paragraph Description</div>
+        <div class="modal-text">The moisturising lip balm for women and men is more than a quick fix — it's a daily solution for lips that struggle with dryness, cracking, or rough texture. Formulated with 100% natural origin ingredients, including ethically sourced Shea Butter, Vitamins, and Natural Oils, it offers 24h+ hydration in every use.<br><br>Unlike basic chapsticks, this formula doesn't just coat your lips — it supports their natural protective barrier, shielding against cold winds, indoor heating, or constant exposure to the elements. The smooth texture glides on evenly, leaving lips instantly softer without stickiness or residue. Its compact 4.8g stick makes it practical for everyday life — slip it into a pocket or bag and apply whenever your lips need relief.</div>
+      </div>
+      <a href="https://www.amazon.co.uk/dp/B0CKLR95PH" target="_blank" class="modal-link">View Live Listing on Amazon UK →</a>
+    </div>
+  </div>
+</div>
+
+<!-- VIDA MODAL -->
+<div class="modal-overlay" id="modal-vida" onclick="closeModalOutside(event,this)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div class="modal-title-label">E-commerce Listing · Amazon UK</div><div class="modal-title">Vida Designs Cube Storage Unit</div></div>
+      <button class="modal-close" onclick="closeModal('modal-vida')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Amazon Title (190 Characters)</div>
+        <div class="modal-text"><strong>Vida Designs Cube Storage Unit – 9 MDF Wooden Storage Units, 5 Cube Unit Baskets, Self-Assembling Book Case Storing Organisers, Modular Freestanding Box Shelves For Toys, Books, Office or Bedroom</strong></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Amazon Bullet Points</div>
+        <ul class="modal-bullets">
+          <li><strong>VIDA DESIGNS CUBE STORAGE UNIT</strong> — Our versatile 9 cube shelving units are designed for every room, whether you want to store toys, books, or home decoration items. Say bye-bye to heavy storage organisers — this is a freestanding, stylish and space-saving box shelf.</li>
+          <li><strong>CLASSIC DESIGN &amp; CLEAN FINISH</strong> — Made from high-quality engineered wood and MDF, coated in a paper veneer with a melamine finish. Durable, scratch-resistant, and built to last with a premium aesthetic.</li>
+          <li><strong>MESS-FREE STORAGE UNITS</strong> — Includes 5 sleek drawers that slot finely into the cubes. Use open cubes for display and drawers for hidden clutter — the best mix of form and function.</li>
+          <li><strong>FREESTANDING JUST LIKE YOU</strong> — No tools, no drama. Arrives flat-packed for simple DIY assembly with clear instructions included. Up and running in minutes.</li>
+          <li><strong>SIZE THAT FITS EVERY SPACE</strong> — Measures 96.5 (H) × 96.5 (W) × 29 (D) cm. Fits effortlessly into bedrooms, offices, or hallways. Comes in dark wood with 5 fine grey baskets.</li>
+        </ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Paragraph Description</div>
+        <div class="modal-text">Tidy up your space in style with our 9-cube storage unit for modern homes. Whether you're decluttering your lounge, tidying your office, or organising a child's bedroom, this modular organiser blends function with finesse.<br><br>Made from strong MDF and chipboard with a dark wood paper veneer and protective melamine coating, it's as durable as it is good-looking. Includes 5 grey fabric-like drawers for all the bits you want out of sight and 4 open cubes to showcase books, plants, or decorative items.<br><br>From toy baskets to home libraries, the cube storage bookcase proves that practical can still be pretty.</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">FAQ Section</div>
+        <ul class="modal-bullets">
+          <li><strong>Q: How many drawer boxes are included?</strong> — The unit includes 5 grey storage baskets that fit into the 9 compartments.</li>
+          <li><strong>Q: What materials is it made from?</strong> — Chipboard and MDF with a paper veneer and melamine finish — sturdy and scratch-resistant.</li>
+          <li><strong>Q: Can it be used without the drawers?</strong> — Absolutely. Use it to display books, decor, toys, or anything you like.</li>
+          <li><strong>Q: Does it come pre-assembled?</strong> — No, it arrives flat-packed with tool-free, easy assembly instructions.</li>
+          <li><strong>Q: Can the drawers be rearranged?</strong> — Yes! The boxes are removable and interchangeable — totally up to your needs and style.</li>
+        </ul>
+      </div>
+      <a href="https://www.amazon.co.uk/dp/B0D7MWB7RL" target="_blank" class="modal-link">View Live Listing on Amazon UK →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FICTION MODAL -->
+<div class="modal-overlay" id="modal-fiction" onclick="closeModalOutside(event,this)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div class="modal-title-label">Creative Fiction · Short Story</div><div class="modal-title">Monster: A Tale of Revenge</div></div>
+      <button class="modal-close" onclick="closeModal('modal-fiction')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">About This Piece</div>
+        <div class="modal-text">A dark psychological short story exploring themes of abuse, identity, and the cycle of violence. Written to showcase Zainab's ability to write with emotional depth, tension, and a distinctive literary voice — far beyond commercial copy.</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">The Story</div>
+        <div class="fiction-text">
+          <p>Ayana was sitting on the chair, looking into the eyes of her kidnapper with fear of death. Her chest was pounding heavily as if someone had put a rock on it. She was begging for her life. All the tortures and abuses she had inflicted in her life were replaying in her mind.</p>
+          <p class="dialogue">"I am sorry for whatever I have done with you. I never thought that my words would hurt you to such an extent. I am sorry. Pardon me. Please don't kill me. You were a good girl, weren't you? How can you be so emotionless? Let me live."</p>
+          <p>The girl laughed and smirked: <span class="dialogue">"Good girl, right? I was a good girl. But unfortunately, I was."</span></p>
+          <p>The girl grabbed Ayana and started putting cuts on her arm with blades. Ayana screamed with pain, knowing that this monster would not abandon her revenge.</p>
+          <p>The girl pulled Ayana's hair and said: <span class="dialogue">"Look here into my eyes and see what you have turned me into. I was just a kid, but you made me a monster who is now willing to destroy the whole world. You made me insecure about myself. I felt as if I was nobody. You made me so crazy that I wanted to kill myself. I harmed myself just because of you. You took away everything from me — my peace, my friends, my father."</span></p>
+          <p class="dialogue">"What made you think that I would leave you? I will only get peace when each bullet of my gun finds closure in your heart."</p>
+          <p>And just at that moment, after days of torturing Ayana, the monster fires. With each bullet, the girl cried — feeling all of the misery she went through in the most precious years of her life.</p>
+          <p>And finally, the revenge of 10 years came to an end.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPTIONS MODAL -->
+<div class="modal-overlay" id="modal-captions" onclick="closeModalOutside(event,this)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><div class="modal-title-label">Social Media Copy · Captions</div><div class="modal-title">Caption Sample Collection</div></div>
+      <button class="modal-close" onclick="closeModal('modal-captions')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Instagram · Book / Publishing Brand</div>
+        <div class="modal-text" style="font-style:italic;border-left:2px solid var(--gold);padding-left:16px">"Some stories don't need a happy ending. They just need to be told. 📖 Your next favourite read is waiting — link in bio."</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">LinkedIn · Professional / Personal Brand</div>
+        <div class="modal-text" style="font-style:italic;border-left:2px solid var(--blue2);padding-left:16px">"3 years ago I was just a girl who loved to write. Today, I'm managing 6 brands, optimizing Amazon listings, and driving real sales growth. The only thing that changed? I stopped waiting and started doing. What's one thing you'd do differently if you weren't afraid to begin?"</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Instagram · Beauty / Skincare Product</div>
+        <div class="modal-text" style="font-style:italic;border-left:2px solid var(--gold);padding-left:16px">"Your lips called. They said they're done with dryness. 💋 NIVEA Original Care — 24h hydration in a pocket-sized stick. Shop now before your lips start giving you the silent treatment. Link in bio."</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Instagram · Home Decor / Furniture</div>
+        <div class="modal-text" style="font-style:italic;border-left:2px solid var(--blue2);padding-left:16px">"Clutter is just potential that hasn't been organized yet. ✨ Our 9-cube storage unit is here to help you turn chaos into a corner you're actually proud of. Tap to shop — your future tidy self will thank you."</div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Note</div>
+        <div class="modal-text">These are sample demonstrations of Zainab's range — from witty and playful to professional and conversion-driven. She has written 180+ live captions across client accounts. More available on request.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEO CERT MODAL -->
+<div class="modal-overlay" id="modal-seo-cert" onclick="closeModalOutside(event,this)">
+  <div class="modal-box" style="max-width:640px">
+    <div class="modal-header">
+      <div><div class="modal-title-label">HubSpot Academy</div><div class="modal-title">SEO Certification</div></div>
+      <button class="modal-close" onclick="closeModal('modal-seo-cert')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-title">Certificate Details</div>
+        <div class="modal-text">
+          <strong>Issued to:</strong> Zainab Saud<br>
+          <strong>Platform:</strong> HubSpot Academy<br>
+          <strong>Certification Code:</strong> 43ef4979e17745dd94e39ec8587bdcbb<br>
+          <strong>Valid:</strong> Mar 31, 2026 — Apr 30, 2027<br><br>
+          The bearer of this certificate is hereby deemed knowledgeable about SEO and capable of optimizing a website to perform well in search engines.
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Certificate Preview</div>
+        <div style="background:white;padding:20px;border:1px solid var(--border)">
+          <div style="text-align:center;color:#2d3e50;font-family:Georgia,serif">
+            <div style="font-size:13px;letter-spacing:3px;color:#e87c28;text-transform:uppercase;margin-bottom:10px">HubSpot Academy</div>
+            <div style="font-size:28px;font-weight:bold;color:#2d3e50;margin-bottom:8px">SEO Certified</div>
+            <div style="height:1px;background:#ddd;margin:12px 0"></div>
+            <div style="font-size:20px;font-weight:bold;color:#2d3e50;margin:12px 0">Zainab Saud</div>
+            <div style="font-size:12px;color:#555;line-height:1.6;max-width:400px;margin:0 auto">The bearer of this certificate is hereby deemed knowledgeable about SEO and capable of optimizing a website to perform well in search engines.</div>
+            <div style="margin-top:20px;font-size:12px;color:#555">Valid from: Mar 31 2026 – Apr 30 2027</div>
+            <div style="font-size:10px;color:#999;margin-top:8px">Certification code: 43ef4979e17745dd94e39ec8587bdcbb</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+// SPLASH
+setTimeout(()=>{
+  document.getElementById('splash').classList.add('hidden');
+},2400);
+
+// CURSOR
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+document.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';},60);
+});
+document.querySelectorAll('a,button,.writing-card,.cert-card,.social-link,.skill-tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='56px';ring.style.height='56px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// MOBILE MENU
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open');}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// TYPEWRITER
+const phrases=[
+  'SEO & Amazon Content Writer',
+  'Creative Copywriter',
+  'E-commerce Listing Specialist',
+  'Storyteller & Published Poet',
+  'Digital Marketing Strategist',
+  'Turning Intrusive Thoughts into Reality'
+];
+let pi=0,ci=0,deleting=false;
+const tw=document.getElementById('typewriter');
+function type(){
+  const current=phrases[pi];
+  if(!deleting){
+    tw.textContent=current.slice(0,ci+1);ci++;
+    if(ci===current.length){deleting=true;setTimeout(type,1800);return;}
+  } else {
+    tw.textContent=current.slice(0,ci-1);ci--;
+    if(ci===0){deleting=false;pi=(pi+1)%phrases.length;}
+  }
+  setTimeout(type,deleting?50:80);
+}
+setTimeout(type,2600);
+
+// CANVAS PARTICLES
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+resize();window.addEventListener('resize',resize);
+class Particle{
+  constructor(){this.reset();}
+  reset(){
+    this.x=Math.random()*W;this.y=Math.random()*H;
+    this.vx=(Math.random()-0.5)*0.3;this.vy=-Math.random()*0.4-0.1;
+    this.size=Math.random()*1.5+0.5;
+    this.alpha=Math.random()*0.5+0.1;
+    this.color=Math.random()>0.6?'196,168,82':'58,123,213';
+  }
+  update(){
+    this.x+=this.vx;this.y+=this.vy;this.alpha-=0.001;
+    if(this.alpha<=0||this.y<0)this.reset();
+  }
+  draw(){
+    ctx.save();ctx.globalAlpha=this.alpha;
+    ctx.fillStyle=`rgb(${this.color})`;
+    ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fill();ctx.restore();
+  }
+}
+for(let i=0;i<120;i++)particles.push(new Particle());
+function animate(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animate);}
+animate();
+
+// REVEAL ON SCROLL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+
+// COUNTER ANIMATION
+const countObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const target=parseInt(el.getAttribute('data-count'));
+      let count=0;const step=target/60;
+      const timer=setInterval(()=>{count+=step;if(count>=target){el.textContent=target+'+';clearInterval(timer);}else{el.textContent=Math.floor(count)+'+';}},20);
+      countObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('[data-count]').forEach(el=>countObserver.observe(el));
+
+// SKILL BAR ANIMATION
+const barObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar-fill').forEach(bar=>{
+        const w=bar.getAttribute('data-w');
+        setTimeout(()=>{bar.style.width=w+'%';},100);
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skills-panel').forEach(p=>barObserver.observe(p));
+
+// SKILL TABS
+function switchTab(el,panelId){
+  document.querySelectorAll('.skill-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.skills-panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  const panel=document.getElementById(panelId);
+  panel.classList.add('active');
+  panel.querySelectorAll('.skill-bar-fill').forEach(bar=>{
+    bar.style.width='0';
+    setTimeout(()=>{bar.style.width=bar.getAttribute('data-w')+'%';},100);
+  });
+}
+
+// MODALS
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeModalOutside(e,overlay){
+  if(e.target===overlay)closeModal(overlay.id);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));document.body.style.overflow='';}
+});
+</script>
+</body>
+</html>
